@@ -6,7 +6,9 @@
   "features": {
     "ghcr.io/devcontainers-extra/features/opentofu:1": {}
   },
-
+  "mounts": [
+      "source=${localEnv:HOME}/.gitconfig,target=/home/vscode/.gitconfig,type=bind,readonly"
+  ],
   "customizations": {
     "vscode": {
       "extensions": [
