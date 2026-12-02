@@ -5,7 +5,8 @@
 
   "features": {
     "ghcr.io/devcontainers-extra/features/opentofu:1": {},
-    "ghcr.io/devcontainers-extra/features/direnv:1": {}
+    "ghcr.io/devcontainers-extra/features/direnv:1": {},
+    "ghcr.io/devcontainers/features/go:1": {}
   },
   "mounts": [
       "source=${localEnv:HOME}/.gitconfig,target=/home/vscode/.gitconfig,type=bind,readonly"
