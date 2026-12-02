@@ -1,1 +1,13 @@
+# pool, compute
 xo_insecure = false
+#pool
+cluster_network_pif = "eth0"
+# pool, networks
+cluster_network_name_prefix = "vCLS"
+cluster_network_name_dscr = "Cluster Network"
+cluster_network_vlan_id = 120
+cluster_network_gateway = "10.0.120.1"
+cluster_network_prefix = 24
+#networks
+router_pif_cluster = "ix1"
+# router_interface_id_cluster = "opt11"
