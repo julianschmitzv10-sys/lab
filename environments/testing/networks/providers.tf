@@ -1,8 +1,8 @@
 terraform {
   required_providers {
     opnsense = {
-      source  = "browningluke/opnsense"
-      version = "0.26.0"
+      source  = "dev.io/inkstom/opnsense"
+      version = "1.0.0"
     }
   }
 }
