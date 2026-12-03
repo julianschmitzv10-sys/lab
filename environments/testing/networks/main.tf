@@ -34,10 +34,8 @@ resource "opnsense_interfaces_assignment" "cluster" {
   device      = opnsense_interfaces_vlan.cluster.device
   description = local.cluster_network_name
   ipv4_type   = "staticv4"
-  # ipv4_address = "${var.cluster_network_gateway}/${var.cluster_network_prefix}"
   ipv4_address = "10.0.120.1/24"
   # ipv4_address = module.cluster_ipv4.gateway_cidr
-  # ipv4_address = local.cluster_network_gateway_cidr
 }
 
 resource "opnsense_dnsmasq_range" "cluster" {

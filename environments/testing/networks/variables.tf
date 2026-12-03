@@ -38,10 +38,6 @@ variable "cluster_network_vlan_id" {
   type        = number
 }
 
-variable "cluster_network_gateway" {
-  description = "IP of the cluster network gateway"
-  type        = string
-}
 
 variable "cluster_network_prefix" {
   description = "CIDR prefix of the cluster network"
