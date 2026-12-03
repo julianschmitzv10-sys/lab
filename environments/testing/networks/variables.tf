@@ -48,6 +48,16 @@ variable "cluster_network_prefix" {
   type        = number
 }
 
+variable "cluster_network_dhcp_start" {
+  description = "First DHCP host address."
+  type        = number
+}
+
+variable "cluster_network_dhcp_end" {
+  description = "Last DHCP host address."
+  type        = number
+}
+
 variable "router_pif_cluster" {
   description = "Name of physical interface on router to use for the cluster network"
   type        = string

@@ -1,3 +1,13 @@
+module "cluster_ipv4" {
+  source = "../../../modules/v4network_ip"
+
+  network_vlan_id    = var.cluster_network_vlan_id
+  network_prefix     = var.cluster_network_prefix
+  network_dhcp_start = var.cluster_network_dhcp_start
+  network_dhcp_end   = var.cluster_network_dhcp_end
+}
+
+
 resource "opnsense_firewall_alias" "cluster-prv-addresses" {
   name        = "prv_net_ips${var.tf_dscr_suffix}"
   description = "${var.tf_dscr_prefix} Private Network IPs"
@@ -15,8 +25,9 @@ resource "opnsense_firewall_alias" "cluster-prv-addresses" {
 resource "opnsense_interfaces_vlan" "cluster" {
   device      = format("vlan0%04d", var.cluster_network_vlan_id)
   description = "${var.tf_dscr_prefix} ${var.cluster_network_name_dscr}"
-  tag         = var.cluster_network_vlan_id
-  parent      = var.router_pif_cluster
+  # tag         = var.cluster_network_vlan_id
+  tag    = module.cluster_ipv4.vid
+  parent = var.router_pif_cluster
 }
 
 resource "opnsense_interfaces_assignment" "cluster" {
@@ -25,12 +36,21 @@ resource "opnsense_interfaces_assignment" "cluster" {
   ipv4_type   = "staticv4"
   # ipv4_address = "${var.cluster_network_gateway}/${var.cluster_network_prefix}"
   ipv4_address = "10.0.120.1/24"
+  # ipv4_address = module.cluster_ipv4.gateway_cidr
   # ipv4_address = local.cluster_network_gateway_cidr
 }
 
+resource "opnsense_dnsmasq_range" "cluster" {
+  description   = "${local.cluster_network_name} IPv4 range"
+  interface     = resource.opnsense_interfaces_assignment.cluster.id #"opt11"
+  start_address = module.cluster_ipv4.dhcp_start
+  end_address   = module.cluster_ipv4.dhcp_end
+  lease_time    = 4000
+}
+
 resource "opnsense_interfaces_vip" "cluster_cp" {
+  description = "${var.tf_dscr_prefix} ${var.cluster_network_name_dscr} Control Plane"
   mode        = "ipalias"
   interface   = resource.opnsense_interfaces_assignment.cluster.id
   network     = "10.0.120.254/32"
-  description = "${var.tf_dscr_prefix} ${var.cluster_network_name_dscr} Control Plane"
 }
