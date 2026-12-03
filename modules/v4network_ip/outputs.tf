@@ -28,6 +28,16 @@ output "gateway_cidr" {
   value       = local.gateway_cidr
 }
 
+output "cp_entrypoint_ip" {
+  description = "IPv4 address of the controlplane entrypoint."
+  value       = local.cp_entrypoint_ip
+}
+
+output "cp_entrypoint_cidr" {
+  description = "IPv4 address of the controlplane entrypoint including prefix."
+  value       = local.cp_entrypoint_cidr
+}
+
 output "dhcp_start" {
   description = "First IPv4 address of DHCP range."
   value       = local.dhcp_start

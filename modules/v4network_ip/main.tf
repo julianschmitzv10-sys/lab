@@ -12,6 +12,9 @@ locals {
   gateway_ip   = cidrhost(local.network_cidr, var.network_gateway)
   gateway_cidr = "${local.gateway_ip}/${var.network_prefix}"
 
+  cp_entrypoint_ip = cidrhost(local.network_cidr, var.network_cp_entrypoint)
+  cp_entrypoint_cidr ="${local.cp_entrypoint_ip}/${var.network_prefix}"
+
   dhcp_start = cidrhost(local.network_cidr, var.network_dhcp_start)
   dhcp_end   = cidrhost(local.network_cidr, var.network_dhcp_end)
 }

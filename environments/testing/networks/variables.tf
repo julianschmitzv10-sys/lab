@@ -44,6 +44,11 @@ variable "cluster_network_prefix" {
   type        = number
 }
 
+variable "cluster_cp_entrypoint" {
+  description = "Host number used for controlplane entrypoint."
+  type        = number
+}
+
 variable "cluster_network_dhcp_start" {
   description = "First DHCP host address."
   type        = number

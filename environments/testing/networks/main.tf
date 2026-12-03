@@ -1,10 +1,11 @@
 module "cluster_ipv4" {
   source = "../../../modules/v4network_ip"
 
-  network_vlan_id    = var.cluster_network_vlan_id
-  network_prefix     = var.cluster_network_prefix
-  network_dhcp_start = var.cluster_network_dhcp_start
-  network_dhcp_end   = var.cluster_network_dhcp_end
+  network_vlan_id       = var.cluster_network_vlan_id
+  network_prefix        = var.cluster_network_prefix
+  network_cp_entrypoint = var.cluster_cp_entrypoint
+  network_dhcp_start    = var.cluster_network_dhcp_start
+  network_dhcp_end      = var.cluster_network_dhcp_end
 }
 
 
@@ -31,9 +32,9 @@ resource "opnsense_interfaces_vlan" "cluster" {
 }
 
 resource "opnsense_interfaces_assignment" "cluster" {
-  device      = opnsense_interfaces_vlan.cluster.device
-  description = local.cluster_network_name
-  ipv4_type   = "staticv4"
+  device       = opnsense_interfaces_vlan.cluster.device
+  description  = local.cluster_network_name
+  ipv4_type    = "staticv4"
   ipv4_address = "10.0.120.1/24"
   # ipv4_address = module.cluster_ipv4.gateway_cidr
 }
@@ -50,5 +51,5 @@ resource "opnsense_interfaces_vip" "cluster_cp" {
   description = "${var.tf_dscr_prefix} ${var.cluster_network_name_dscr} Control Plane"
   mode        = "ipalias"
   interface   = resource.opnsense_interfaces_assignment.cluster.id
-  network     = "10.0.120.254/32"
+  network     = module.cluster_ipv4.cp_entrypoint_cidr
 }

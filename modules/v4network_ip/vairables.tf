@@ -29,6 +29,17 @@ variable "network_gateway" {
   }
 }
 
+variable "network_cp_entrypoint" {
+  description = "Host number used for controlplane entrypoint."
+  type        = number
+  default     = 254
+
+  validation {
+    condition     = var.network_cp_entrypoint >= 1 && var.network_cp_entrypoint <= 254
+    error_message = "network_cp_entrypoint must be between 1 and 254."
+  }
+}
+
 variable "network_dhcp_start" {
   description = "First DHCP host address."
   type        = number
