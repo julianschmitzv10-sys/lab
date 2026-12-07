@@ -9,22 +9,24 @@ module "cluster_ipv4" {
 }
 
 resource "xenorchestra_network" "cluster" {
-  name_label = "${var.cluster_network_name_prefix}${var.tf_dscr_suffix}"
-  name_description = var.cluster_network_name_dscr
-  pool_id = data.xenorchestra_pool.pool.id
+  name_label        = "${var.cluster_network_name_prefix}${var.tf_dscr_suffix}"
+  name_description  = var.cluster_network_name_dscr
+  pool_id           = data.xenorchestra_pool.pool.id
   source_pif_device = var.cluster_network_pif
-  vlan = var.cluster_network_vlan_id
+  vlan              = var.cluster_network_vlan_id
 }
 
-module "XO_vm-cluster" {
-  source                 = "git::https://github.com/julianschmitzv10-sys/xcp-ng.git//modules/XO_vm-cluster"
-  node_count             = 3
-  networks               = local.networks
-  cores                  = 2
-  RAM_Gb                 = 2
-  node_name              = "demo"
-  template_id            = data.xenorchestra_template.template.id
-  storage_repositories   = local.storage_repositories
-  cluster_name           = "demo"
-  tags                   = [var.project,var.environment]
+module "talos-1_cluster" {
+  source = "../../../modules/XO_talos-cluster"
+
+  node_count_cp        = 1
+  node_count_wk        = 2
+  networks             = local.networks
+  cores                = 2
+  RAM_Gb_cp            = 2
+  RAM_Gb_wk            = 4
+  cluster_name         = "talos-1"
+  template_id          = data.xenorchestra_template.template.id
+  storage_repositories = local.storage_repositories
+  tags                 = [var.project, var.environment]
 }
