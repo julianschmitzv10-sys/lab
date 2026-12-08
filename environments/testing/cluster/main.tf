@@ -31,3 +31,15 @@ module "talos-1_cluster" {
   storage_repositories = local.storage_repositories
   tags                 = [var.project, var.environment]
 }
+
+resource "local_sensitive_file" "kubeconfig" {
+  content = module.talos-1_cluster.kubeconfig
+  filename = pathexpand("~/.kube/config")
+  file_permission = "0600"
+}
+
+resource "local_sensitive_file" "talosconfig" {
+  content = module.talos-1_cluster.talosconfig
+  filename = pathexpand("~/.talos/config")
+  file_permission = "0600"
+}
