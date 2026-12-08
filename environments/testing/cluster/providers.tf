@@ -9,11 +9,16 @@ terraform {
       version = "~>0.12.0"
     }
     local = {
-      source = "hashicorp/local"
+      source  = "hashicorp/local"
       version = "~> 2.5"
+    }
+    opnsense = {
+      source  = "biptec/opnsense"
+      version = "0.29.45"
     }
   }
 }
 
 provider "xenorchestra" {}
 provider "talos" {}
+provider "opnsense" {}

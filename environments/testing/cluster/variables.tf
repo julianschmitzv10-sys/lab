@@ -33,6 +33,11 @@ variable "cluster_network_pif" {
   type        = string
 }
 
+variable "cluster_name" {
+  description = "Name of the cluster"
+  type        = string
+}
+
 variable "cluster_network_vlan_id" {
   description = "VLAN ID of the cluster network"
   type        = number

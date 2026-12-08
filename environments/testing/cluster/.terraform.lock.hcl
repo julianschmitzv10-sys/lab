@@ -1,6 +1,40 @@
 # This file is maintained automatically by "tofu init".
 # Manual edits may be lost in future updates.
 
+provider "registry.opentofu.org/biptec/opnsense" {
+  version     = "0.29.45"
+  constraints = "0.29.45"
+  hashes = [
+    "h1:5sVrOn3ycuwHBzpCz6zEoMOarYrM5gS5SguNhn68Xos=",
+    "h1:7eyXlRtv7coeUI90xRQBQ4+bagbh0ck7tOtoX8DP5jg=",
+    "h1:7qyiMO2RJmxRMnnpUKLsSsQF+BzNtnRAVX0ekTogjcw=",
+    "h1:GAC+vuY07RRmS29zbYngU0WJomaTWWtw0nRUMYo5k+U=",
+    "h1:PO0tBZzrUXLUarPgaA7n1sXQhTxlJzXzBi/tVni5i3s=",
+    "h1:RUmyU6wH0Yi8+DjxG96p7wV9EwHGbQAZn1w3tG1mqFg=",
+    "h1:S1zSMp6uYFUdbKNTOoTkyaaylIXC6c6T0e4u0q/tNU8=",
+    "h1:g1rHiPnL7EHUqmvWCZn6NRgsq5JS/nBgG9C6nP5aW1I=",
+    "h1:jE1DtifbKhMFfr1dWnGy9ISQA1Vi512q/ep3YaNBkoA=",
+    "h1:kuG1eMZX0S6+jKuIf/R9EsttwskVuwAdS5x5MgG1Cm4=",
+    "h1:l/PZqpZdr7+6x5fsWWDsBbpSL6OWGTtuKrn+8Wtgzgo=",
+    "h1:mAnH0KGCxnU+vhmQ6zvtP9BaMvQea8Y009gDFxxiEiE=",
+    "h1:yvmglf2GdLIVPAQE+0FzjYFb1qrQPYQSsYi9lPALlKs=",
+    "zh:04c9f8be37449014eb3a114b4906800ffaa8ac74a8ffc29eb325292943359bcf",
+    "zh:27cb9223c672f55d24d1f452f60c4ef65e5dc562d07027baaacc03cf6d7433bf",
+    "zh:2a05842ad8a538247bb25bf1a2b9a8a0bc8e54482a6a008f73173aaca9aa9f23",
+    "zh:2d9fc77c39d0d69949230a23ad2e83cd6ba8806268f38df7113bfab059a37541",
+    "zh:3b51ee519bb01b636f0679a475c687fb28f85c6c69f319137e5b6cf81dff075a",
+    "zh:4c9f8fac972aa2ec67a43535e013d551c0b31ad5c79b941e00c5924c8a66db87",
+    "zh:5974c92811f847819094fc2b0fb75e63fe9c403f1475732c9e882c29a325c917",
+    "zh:7b6b3471558eee66b698a70ac0d8daf876af4f1ab54c377527eeed78388f5553",
+    "zh:9bdbc8fcd21f373c8e1f7c77ad153d643e00986400eb578ccd831db6130d7d41",
+    "zh:bcd3950601171d46e0678b2610120ea1fdfcb3085894ddd7bacee8892cda647f",
+    "zh:c5646499564cc91b3f268573f2875582c047e51fb49380d8df163c7eec45648b",
+    "zh:c7ccc7e036553b41076e9b17c69f7cfd1a19d6c63527729b2046cf34daabd972",
+    "zh:e24470675940cadcb86661791b1750113861abf94586a1840648227518b6d08b",
+    "zh:e5a4704652347343671d930f7ea5887d9e54c9e20536b4f3c2e928af3986cab4",
+  ]
+}
+
 provider "registry.opentofu.org/hashicorp/local" {
   version     = "2.9.1"
   constraints = "~> 2.5"

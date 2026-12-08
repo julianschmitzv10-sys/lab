@@ -26,20 +26,53 @@ module "talos-1_cluster" {
   cores                = 2
   RAM_Gb_cp            = 2
   RAM_Gb_wk            = 4
-  cluster_name         = "talos-1"
+  cluster_name         = var.cluster_name
   template_id          = data.xenorchestra_template.template.id
   storage_repositories = local.storage_repositories
   tags                 = [var.project, var.environment]
 }
 
 resource "local_sensitive_file" "kubeconfig" {
-  content = module.talos-1_cluster.kubeconfig
-  filename = pathexpand("~/.kube/config")
+  content         = module.talos-1_cluster.kubeconfig
+  filename        = pathexpand("~/.kube/config")
   file_permission = "0600"
 }
 
 resource "local_sensitive_file" "talosconfig" {
-  content = module.talos-1_cluster.talosconfig
-  filename = pathexpand("~/.talos/config")
+  content         = module.talos-1_cluster.talosconfig
+  filename        = pathexpand("~/.talos/config")
   file_permission = "0600"
+}
+
+resource "opnsense_haproxy_server" "cp" {
+  count       = module.talos-1_cluster.node_count_cp
+  name        = module.talos-1_cluster.nodes.cp[count.index].name
+  description = "${var.tf_dscr_prefix} Control Plane"
+  address     = module.talos-1_cluster.nodes.cp[count.index].ipv4
+
+  depends_on = [module.talos-1_cluster]
+}
+
+resource "opnsense_haproxy_healthcheck" "cp" {
+  name        = "CP_API${var.tf_dscr_suffix}"
+  description = "${var.tf_dscr_prefix} Control Plane API Healthcheck"
+  type        = "tcp"
+  check_port  = "6443"
+}
+
+resource "opnsense_haproxy_backend" "cp" {
+  name           = "CP_${var.cluster_name}${var.tf_dscr_suffix}"
+  description    = "${var.tf_dscr_prefix} Control Plane of ${var.cluster_name}"
+  linked_servers = [for server in resource.opnsense_haproxy_server.cp : server.id]
+  mode           = "tcp"
+  algorithm      = "roundrobin"
+  health_check   = resource.opnsense_haproxy_healthcheck.cp.id
+}
+
+resource "opnsense_haproxy_frontend" "cp" {
+  bind            = ["${module.cluster_ipv4.cp_entrypoint_ip}:6443"]
+  name            = "CP_${var.cluster_name}${var.tf_dscr_suffix}"
+  description     = "${var.tf_dscr_prefix} Control Plane of ${var.cluster_name}"
+  mode            = "tcp"
+  default_backend = resource.opnsense_haproxy_backend.cp.id
 }
