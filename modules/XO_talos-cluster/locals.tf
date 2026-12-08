@@ -10,4 +10,21 @@ locals {
   storage_repositories_cp = coalesce(var.storage_repositories_cp, var.storage_repositories)
   storage_repositories_wk = coalesce(var.storage_repositories_wk, var.storage_repositories)
   endpoint                = var.endpoint != null ? var.endpoint : "https://${var.endpoint_ipv4}:6443"
+
+  nodes = {
+    cp = [
+      for index, node in module.XO_talos-cp.nodes :
+        {
+          name = node.name
+          ipv4 = node.ipv4
+        }
+    ]      
+    wk = [
+      for index, node in module.XO_talos-wk.nodes :
+        {
+          name = node.name
+          ipv4 = node.ipv4
+        }
+    ] 
+  }
 }
