@@ -22,6 +22,7 @@ module "talos-1_cluster" {
   node_count_cp        = 1
   node_count_wk        = 2
   networks             = local.networks
+  endpoint_ipv4        = module.cluster_ipv4.cp_entrypoint_ip
   cores                = 2
   RAM_Gb_cp            = 2
   RAM_Gb_wk            = 4
