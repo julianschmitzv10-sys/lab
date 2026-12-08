@@ -34,6 +34,18 @@ variable "networks_wk" {
   default = null
 }
 
+variable "endpoint" {
+  description = "Full endpoint address of the control plane."
+  type        = string
+  default     = null
+}
+
+variable "endpoint_ipv4" {
+  description = "Endpoint IPv4 address of the control plane."
+  type        = string
+  default     = null
+}
+
 variable "cores" {
   description = "Number of CPU cores per control plane node"
   type        = number

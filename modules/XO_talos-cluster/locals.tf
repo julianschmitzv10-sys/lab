@@ -9,4 +9,5 @@ locals {
   networks_wk             = coalesce(var.networks_wk, var.networks)
   storage_repositories_cp = coalesce(var.storage_repositories_cp, var.storage_repositories)
   storage_repositories_wk = coalesce(var.storage_repositories_wk, var.storage_repositories)
+  endpoint                = var.endpoint != null ? var.endpoint : "https://${var.endpoint_ipv4}:6443"
 }

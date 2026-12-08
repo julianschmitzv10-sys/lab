@@ -5,5 +5,9 @@ terraform {
       source  = "vatesfr/xenorchestra"
       version = ">=0.41.2"
     }
+    talos = {
+      source  = "siderolabs/talos"
+      version = ">=0.12.0"
+    }
   }
 }
