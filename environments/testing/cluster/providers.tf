@@ -16,9 +16,18 @@ terraform {
       source  = "biptec/opnsense"
       version = "0.29.45"
     }
+    helm = {
+      source = "hashicorp/helm"
+      version = "~>3.3"
+    }
   }
 }
 
 provider "xenorchestra" {}
 provider "talos" {}
 provider "opnsense" {}
+provider "helm" {
+  # kubernetes = {
+  #   config_path = "~/.kube/config"
+  # }
+}
