@@ -46,6 +46,12 @@ variable "endpoint_ipv4" {
   default     = null
 }
 
+variable "domain_internal" {
+  description = "Internal cluster domain."
+  type        = string
+  default     = null
+}
+
 variable "cores" {
   description = "Number of CPU cores per control plane node"
   type        = number

@@ -1,0 +1,8 @@
+namespaceOverride: "${namespace}"
+
+gloabl:
+  domain: ${domain}
+
+configs:
+  params:
+    server.insecure: true

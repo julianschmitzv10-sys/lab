@@ -1,0 +1,11 @@
+---
+apiVersion: v1alpha1
+kind: KubeInlineManifestConfig
+name: argocd
+manifest: |
+  apiVersion: v1
+  kind: Namespace
+  metadata:
+    name: ${namespace}
+  ---
+  ${indent(2, manifest)}
