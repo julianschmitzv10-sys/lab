@@ -1,0 +1,31 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: general
+  namespace: gateways
+spec:
+  gatewayClassName: cilium
+  addresses:
+    - type: IPAddress
+      value: 10.0.120.2
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+
+      allowedRoutes:
+        namespaces:
+          from: All
+
+    # - name: https
+    #   protocol: HTTPS
+    #   port: 443
+    #   hostname: nginx-demo.cls1.molouchi.de
+    #   tls:
+    #     mode: Terminate
+    #     certificateRefs:
+    #       - kind: Secret
+    #         name: nginx-demo-tls
+    #   allowedRoutes:
+    #     namespaces:
+    #       from: All
