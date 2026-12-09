@@ -54,6 +54,12 @@ variable "cluster_cp_entrypoint" {
   type        = number
 }
 
+variable "cluster_domain_internal" {
+  description = "Internal cluster domain."
+  type        = string
+  default     = null
+}
+
 variable "cluster_network_dhcp_start" {
   description = "First DHCP host address."
   type        = number

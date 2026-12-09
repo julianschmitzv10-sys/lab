@@ -11,6 +11,7 @@ cluster_name = "talos"
 cluster_network_vlan_id = 120
 cluster_network_prefix = 24
 cluster_cp_entrypoint = 254
+# cluster_domain_internal = ""
 #networks
 cluster_network_dhcp_start = 230
 cluster_network_dhcp_end = 250

@@ -45,6 +45,7 @@ resource "opnsense_dnsmasq_range" "cluster" {
   start_address = module.cluster_ipv4.dhcp_start
   end_address   = module.cluster_ipv4.dhcp_end
   lease_time    = 4000
+  domain        = local.cluster_domain_internal
 }
 
 ## TODO

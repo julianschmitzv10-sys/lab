@@ -12,4 +12,7 @@ locals {
         size_in_Gb = 20
     }
   }
+  default_domain_name = "${var.environment}.${var.project}.internal"
+  # Uses var.cluster_domain_internal if provided; otherwise falls back to local.default_domain_name
+  cluster_domain_internal = coalesce(var.cluster_domain_internal, local.default_domain_name)
 }
