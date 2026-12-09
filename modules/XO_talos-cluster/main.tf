@@ -124,6 +124,10 @@ data "helm_template" "argocd" {
     # file("${path.module}/helm/argocd-values.yaml")
     templatefile("${path.module}/helm/argocd-values.yaml", {
       namespace = local.argocd_namespace
+      # namespacing isnt working, template rendering dosent respect set namespace
+      # only helm install does
+      # might consider using helm_release and deploy with helm instead of
+      # inline manifest
       domain = var.domain_internal
     })
   ]
