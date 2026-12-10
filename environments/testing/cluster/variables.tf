@@ -38,11 +38,21 @@ variable "cluster_name" {
   type        = string
 }
 
+variable "gitops_repo" {
+  description = "GitOps repository URL for ArgoCD"
+  type        = string
+}
+
+variable "gitops_target_branch" {
+  description = "Target GitOps branch"
+  type        = string
+  default     = "main"
+}
+
 variable "cluster_network_vlan_id" {
   description = "VLAN ID of the cluster network"
   type        = number
 }
-
 
 variable "cluster_network_prefix" {
   description = "CIDR prefix of the cluster network"

@@ -7,6 +7,7 @@ xo_sr_vm_disk_name = "vm-pool-sr-1"
 xo_vm_tpl_name = "Talos UEFI v1.14.7"
 cluster_network_pif = "eth0"
 cluster_name = "talos"
+gitops_repo = "https://github.com/julianschmitzv10-sys/lab-gitops.git"
 #cluster, networks
 cluster_network_vlan_id = 120
 cluster_network_prefix = 24

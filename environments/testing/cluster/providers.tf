@@ -26,8 +26,4 @@ terraform {
 provider "xenorchestra" {}
 provider "talos" {}
 provider "opnsense" {}
-provider "helm" {
-  # kubernetes = {
-  #   config_path = "~/.kube/config"
-  # }
-}
+provider "helm" {}

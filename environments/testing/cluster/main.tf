@@ -28,6 +28,9 @@ module "talos-1_cluster" {
   RAM_Gb_cp            = 2
   RAM_Gb_wk            = 4
   cluster_name         = var.cluster_name
+  gitops_repo          = var.gitops_repo
+  gitops_target_branch = var.gitops_target_branch
+  environment          = var.environment
   template_id          = data.xenorchestra_template.template.id
   storage_repositories = local.storage_repositories
   tags                 = [var.project, var.environment]
