@@ -139,8 +139,25 @@ variable "cluster_name" {
   type        = string
 }
 
+variable "gitops_repo" {
+  description = "GitOps repository URL for ArgoCD"
+  type        = string
+}
+
+variable "gitops_target_branch" {
+  description = "Target GitOps branch"
+  type        = string
+  default     = "main"
+}
+
 variable "tags" {
   description = "Tags added to the VMs"
   type        = list(string)
   default     = []
+}
+
+variable "environment" {
+  description = "Name of the environment"
+  type        = string
+  default     = null
 }

@@ -3,7 +3,7 @@ ipam:
 kubeProxyReplacement: true
 securityContext:
   capabilities:
-    ciliumAgent: 
+    ciliumAgent:
       - CHOWN,KILL
       - NET_ADMIN
       - NET_RAW
@@ -14,7 +14,7 @@ securityContext:
       - FOWNER
       - SETGID
       - SETUID
-    cleanCiliumState: 
+    cleanCiliumState:
       - NET_ADMIN
       - SYS_ADMIN
       - SYS_RESOURCE

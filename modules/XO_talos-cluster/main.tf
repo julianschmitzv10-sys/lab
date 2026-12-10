@@ -67,8 +67,8 @@ resource "talos_machine_configuration_apply" "controlplane" {
       manifest = data.helm_template.cilium.manifest
     }),
     templatefile("${path.module}/templates/config_patches/cluster_patch_argocd.yaml.tftpl", {
-      namespace = data.helm_template.argocd.namespace
-      manifest  = data.helm_template.argocd.manifest
+      namespace = local.argocd_namespace
+      manifest  = local.argocd_manifests
     })
   ]
 
@@ -121,16 +121,15 @@ data "helm_template" "argocd" {
   include_crds = true
 
   values = [
-    # file("${path.module}/helm/argocd-values.yaml")
     templatefile("${path.module}/helm/argocd-values.yaml", {
-      namespace = local.argocd_namespace
-      # namespacing isnt working, template rendering dosent respect set namespace
-      # only helm install does
-      # might consider using helm_release and deploy with helm instead of
-      # inline manifest
-      domain = var.domain_internal
+      namespace     = local.argocd_namespace
+      domain        = var.domain_internal
+      gitops_repo   = var.gitops_repo
+      target_branch = var.gitops_target_branch
     })
   ]
+
+  depends_on = [module.XO_talos-cp]
 }
 
 resource "talos_machine_bootstrap" "this" {

@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root
+  namespace: ${namespace}
+spec:
+  project: default
+
+  source:
+    repoURL: ${gitops_repo}
+    targetRevision: ${target_branch}
+    path: ${environment}
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ${namespace}
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

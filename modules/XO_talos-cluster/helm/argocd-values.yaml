@@ -1,8 +1,11 @@
-namespaceOverride: "${namespace}"
+namespaceOverride: ${namespace}
 
 gloabl:
   domain: ${domain}
 
 configs:
-  params:
-    server.insecure: true
+  repositories:
+    gitops:
+      url: ${gitops_repo}
+      type: git
+      name: gitops

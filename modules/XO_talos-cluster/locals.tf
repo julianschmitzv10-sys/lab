@@ -14,19 +14,98 @@ locals {
   nodes = {
     cp = [
       for index, node in module.XO_talos-cp.nodes :
-        {
-          name = node.name
-          ipv4 = node.ipv4
-        }
-    ]      
+      {
+        name = node.name
+        ipv4 = node.ipv4
+      }
+    ]
     wk = [
       for index, node in module.XO_talos-wk.nodes :
-        {
-          name = node.name
-          ipv4 = node.ipv4
-        }
-    ] 
+      {
+        name = node.name
+        ipv4 = node.ipv4
+      }
+    ]
   }
 
   argocd_namespace = "argocd"
+
+  namespaced_kinds = [
+    "ConfigMap",
+    "Secret",
+    "Service",
+    "ServiceAccount",
+    "Deployment",
+    "StatefullSet",
+    "DaemonSet",
+    "Pod",
+    "Job",
+    "CronJob",
+    "Role",
+    "RoleBinding",
+    "NetworkPolicy",
+    "Ingress",
+    "HorizontalPodAutoscaler",
+    "PodDisruptionBudget",
+    "PersistentVolumeClaim",
+    # Argo CD Custom Resources
+    "Application",
+    "ApplicationSet",
+    "AppProject",
+  ]
+
+  argocd_resources = [
+    for name, manifest in data.helm_template.argocd.manifests :
+    yamldecode(manifest)
+  ]
+
+  argocd_resources_namespaced = [
+    for resource in local.argocd_resources :
+    merge(
+      resource,
+
+      contains(local.namespaced_kinds, resource.kind) ? {
+        metadata = merge(
+          resource.metadata,
+          {
+            namespace = local.argocd_namespace
+          }
+        )
+      } : {},
+
+      contains(["RoleBinding", "ClusterRoleBinding"], resource.kind) ? {
+        subjects = [
+          for subject in try(resource.subjects, []) :
+          subject.kind == "ServiceAccount" ? merge(
+            subject,
+            {
+              namespace = local.argocd_namespace
+            }
+          ) : subject
+        ]
+      } : {}
+    )
+  ]
+
+  argo_root_application = [
+    templatefile("${path.module}/templates/manifests/argocd-root-application.yaml.tftpl",
+      {
+        gitops_repo   = var.gitops_repo
+        namespace     = local.argocd_namespace
+        environment   = coalesce(var.environment, "/")
+        target_branch = coalesce(var.gitops_target_branch, "main")
+      }
+    )
+  ]
+
+  argocd_manifests = join("\n---\n", [
+    for resource in local.argocd_resources_namespaced :
+    yamlencode(resource)
+    ],
+    local.argo_root_application
+  )
+  # argocd_manifests = join("\n---\n",[
+  #   for id in sort(keys(data.kustomization_overlay.argocd.manifests)) :
+  #   yamlencode(jsondecode(data.kustomization_overlay.argocd.manifests[id]))
+  # ])
 }
