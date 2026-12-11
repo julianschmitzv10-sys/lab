@@ -1,0 +1,9 @@
+.secrets/
+
+# tf/ot
+environments/*/.env
+environments/*/*/.terraform/
+environments/*/*/*.tfstate
+environments/*/*/*.tfstate.*
+environments/*/*/crash.log
+environments/*/*/crash.*.log

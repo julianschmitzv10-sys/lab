@@ -1,0 +1,11 @@
+namespaceOverride: ${namespace}
+
+gloabl:
+  domain: ${domain}
+
+configs:
+  repositories:
+    gitops:
+      url: ${gitops_repo}
+      type: git
+      name: gitops
