@@ -24,6 +24,10 @@ module "XO_talos-wk" {
   tags                 = concat(var.tags, ["wk"])
 }
 
+data "http" "gateway_api_crds" {
+  url = "https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml"
+}
+
 # Talos cluster configuration
 resource "talos_machine_secrets" "this" {}
 
@@ -64,7 +68,7 @@ resource "talos_machine_configuration_apply" "controlplane" {
     templatefile("${path.module}/templates/config_patches/cluster_patch_no_flannel.yaml.tftpl", {}),
     templatefile("${path.module}/templates/config_patches/cluster_patch_no_kube_proxy.yaml.tftpl", {}),
     templatefile("${path.module}/templates/config_patches/cluster_patch_cilium.yaml.tftpl", {
-      manifest = data.helm_template.cilium.manifest
+      manifest = local.cilium_manifests
     }),
     templatefile("${path.module}/templates/config_patches/cluster_patch_argocd.yaml.tftpl", {
       namespace = local.argocd_namespace
@@ -98,7 +102,7 @@ data "helm_template" "cilium" {
   version      = "1.20.5"
   kube_version = "1.21.0"
 
-  include_crds = true #seems not work
+  include_crds = true # gateway api crds not included
 
   values = [
     file("${path.module}/helm/cilium-values.yaml")

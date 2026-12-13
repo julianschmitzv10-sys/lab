@@ -104,8 +104,9 @@ locals {
     ],
     local.argo_root_application
   )
-  # argocd_manifests = join("\n---\n",[
-  #   for id in sort(keys(data.kustomization_overlay.argocd.manifests)) :
-  #   yamlencode(jsondecode(data.kustomization_overlay.argocd.manifests[id]))
-  # ])
+
+  cilium_manifests = join("\n---\n", [
+    data.http.gateway_api_crds.response_body,
+    data.helm_template.cilium.manifest
+  ])
 }
